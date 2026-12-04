@@ -3,6 +3,7 @@ package com.example.bot;
 import com.sedmelluq.discord.lavaplayer.player.AudioPlayerManager;
 import com.sedmelluq.discord.lavaplayer.player.DefaultAudioPlayerManager;
 import com.sedmelluq.discord.lavaplayer.source.AudioSourceManagers;
+import org.apache.http.client.config.RequestConfig;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.audio.AudioModuleConfig;
@@ -76,6 +77,9 @@ public class Spotibot extends ListenerAdapter {
     }
 
     public Spotibot() {
+        // Streamed songs can take ~15 s to start now (YouTube makes a new song wait before it can be downloaded);
+        // lavaplayer's default 10 s read timeout gave up on them first.
+        playerManager.setHttpRequestConfigurator(c -> RequestConfig.copy(c).setConnectTimeout(5_000).setSocketTimeout(30_000).build());
         AudioSourceManagers.registerRemoteSources(playerManager);
         AudioSourceManagers.registerLocalSource(playerManager);
         trackSchedulerRegistry = new TrackSchedulerRegistry(playerManager);

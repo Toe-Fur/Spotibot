@@ -47,6 +47,8 @@ All notable changes to this project will be documented in this file.
 - The queue message updates at most every 3 seconds and skips edits when nothing changed (fewer Discord rate limits).
 - Typed requests now show the song that was found in the queue (e.g. "Hit 'Em Up - 2Pac"), so you can see what will play.
 - Spotify credentials are read from the config folder (`CONFIG_DIR`) instead of a path relative to the working directory.
+- **New songs no longer fail to load in streaming mode.** YouTube now makes a song wait about 10-15 seconds before it can be
+  downloaded, and the player gave up after 10 seconds. It now waits up to 30 seconds for a song to start.
 
 ---
 
